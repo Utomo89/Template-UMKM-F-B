@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dapur Nusantara - Cita Rasa Asli Indonesia</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons (Modern Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              primary: "#FF6B00", // Warna Oranye Makanan
+              secondary: "#FF9F43",
+              dark: "#2D3436",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="font-sans text-gray-700 bg-gray-50">
+    <!-- Navbar -->
+    <nav
+      class="fixed w-full z-50 transition-all duration-300 glass-effect shadow-sm"
+      id="navbar"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <!-- Logo -->
+          <a
+            href="#"
+            class="text-2xl font-bold text-primary flex items-center gap-2"
+          >
+            <i data-lucide="chef-hat" class="w-8 h-8"></i>
+            Dapur<span class="text-dark">Nusantara</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="text-gray-600 hover:text-primary transition font-medium"
+              >Beranda</a
+            >
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-primary transition font-medium"
+              >Tentang</a
+            >
+            <a
+              href="#menu"
+              class="text-gray-600 hover:text-primary transition font-medium"
+              >Menu Favorit</a
+            >
+            <a
+              href="#testi"
+              class="text-gray-600 hover:text-primary transition font-medium"
+              >Testimoni</a
+            >
+            <a
+              href="#contact"
+              class="bg-primary text-white px-6 py-2 rounded-full font-medium hover:bg-orange-600 transition shadow-lg shadow-orange-200 transform hover:-translate-y-0.5"
+            >
+              Pesan Sekarang
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden text-gray-600 focus:outline-none"
+          >
+            <i data-lucide="menu" class="w-7 h-7"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden mt-4 bg-white rounded-xl shadow-lg p-4 absolute left-4 right-4 top-16 border border-gray-100"
+        >
+          <div class="flex flex-col space-y-4">
+            <a
+              href="#home"
+              class="text-gray-600 hover:text-primary"
+              onclick="toggleMenu()"
+              >Beranda</a
+            >
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-primary"
+              onclick="toggleMenu()"
+              >Tentang</a
+            >
+            <a
+              href="#menu"
+              class="text-gray-600 hover:text-primary"
+              onclick="toggleMenu()"
+              >Menu Favorit</a
+            >
+            <a
+              href="#testi"
+              class="text-gray-600 hover:text-primary"
+              onclick="toggleMenu()"
+              >Testimoni</a
+            >
+            <a
+              href="#contact"
+              class="bg-primary text-white text-center px-6 py-2 rounded-lg font-medium"
+              onclick="toggleMenu()"
+            >
+              Pesan Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden"
+    >
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col-reverse lg:flex-row items-center gap-12">
+          <!-- Text Content -->
+          <div class="lg:w-1/2 text-center lg:text-left z-10">
+            <span
+              class="inline-block py-1 px-3 rounded-full bg-orange-100 text-primary text-sm font-semibold mb-4"
+            >
+              🔥 Kuliner Pilihan Keluarga
+            </span>
+            <h1
+              class="text-4xl lg:text-6xl font-bold text-dark leading-tight mb-6"
+            >
+              Rasakan Nikmatnya <br />
+              <span class="text-primary">Masakan Rumahan</span> <br />
+              Berkualitas Tinggi
+            </h1>
+            <p class="text-gray-500 text-lg mb-8 leading-relaxed">
+              Kami menyajikan hidangan autentik Indonesia dengan bahan-bahan
+              segar pilihan. Siap mengantar kelezatan langsung ke depan pintu
+              Anda.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <a
+                href="#menu"
+                class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-orange-600 transition shadow-xl shadow-orange-200 flex items-center justify-center gap-2"
+              >
+                <i data-lucide="utensils"></i> Lihat Menu
+              </a>
+              <a
+                href="#contact"
+                class="bg-white text-dark border border-gray-200 px-8 py-4 rounded-full font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2"
+              >
+                <i data-lucide="phone"></i> Hubungi Kami
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div
+              class="mt-12 flex items-center justify-center lg:justify-start gap-8"
+            >
+              <div>
+                <p class="text-2xl font-bold text-dark">5rb+</p>
+                <p class="text-sm text-gray-500">Pelanggan Puas</p>
+              </div>
+              <div class="w-px h-10 bg-gray-200"></div>
+              <div>
+                <p class="text-2xl font-bold text-dark">4.9</p>
+                <p class="text-sm text-gray-500">Rating Google</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image -->
+          <div class="lg:w-1/2 relative">
+            <div
+              class="absolute top-0 right-0 w-full h-full bg-orange-100 rounded-full filter blur-3xl opacity-30 -z-10 animate-pulse"
+            ></div>
+            <!-- Placeholder for Food Image -->
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+              alt="Makanan Lezat"
+              class="rounded-3xl shadow-2xl w-full object-cover h-[400px] lg:h-[500px] hover:scale-[1.02] transition duration-500"
+            />
+
+            <!-- Floating Badge -->
+            <div
+              class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce"
+              style="animation-duration: 3s"
+            >
+              <div class="bg-green-100 p-3 rounded-full text-green-600">
+                <i data-lucide="clock"></i>
+              </div>
+              <div>
+                <p class="font-bold text-dark">Pengiriman Cepat</p>
+                <p class="text-xs text-gray-500">Maksimal 30 Menit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-dark mb-4">
+            Mengapa Memilih Kami?
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 hover:bg-orange-50 transition border border-transparent hover:border-orange-100 group"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-primary shadow-sm mb-6 group-hover:scale-110 transition"
+            >
+              <i data-lucide="check-circle" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">
+              100% Halal & Higienis
+            </h3>
+            <p class="text-gray-500">
+              Kami menjamin seluruh bahan dan proses pembuatan sesuai standar
+              kebersihan dan kehalalan.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 hover:bg-orange-50 transition border border-transparent hover:border-orange-100 group"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-primary shadow-sm mb-6 group-hover:scale-110 transition"
+            >
+              <i data-lucide="leaf" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">Bahan Segar Harian</h3>
+            <p class="text-gray-500">
+              Bahan baku kami beli setiap pagi langsung dari pasar lokal untuk
+              menjaga kualitas rasa.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="p-8 rounded-2xl bg-gray-50 hover:bg-orange-50 transition border border-transparent hover:border-orange-100 group"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-primary shadow-sm mb-6 group-hover:scale-110 transition"
+            >
+              <i data-lucide="wallet" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-3">Harga Terjangkau</h3>
+            <p class="text-gray-500">
+              Nikmati makanan kualitas restoran bintang lima dengan harga kaki
+              lima yang ramah kantong.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+          <div class="mb-6 md:mb-0">
+            <h2 class="text-3xl font-bold text-dark mb-4">Menu Paling Laris</h2>
+            <p class="text-gray-500">
+              Pilihan favorit pelanggan kami minggu ini.
+            </p>
+          </div>
+          <a href="detail-menu.html">
+            <button
+              class="text-primary font-semibold flex items-center gap-2 hover:gap-4 transition-all"
+            >
+              Lihat Semua Menu <i data-lucide="arrow-right"></i>
+            </button>
+          </a>
+        </div>
+
+        <!-- Grid Menu -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Item 1 -->
+          <div
+            class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1603064750979-718f97796f43?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                alt="Nasi Goreng"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div
+                class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-orange-600 flex items-center gap-1"
+              >
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.8
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-dark mb-1">
+                Nasi Goreng Spesial
+              </h3>
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                Nasi goreng dengan bumbu rahasia, ayam suwir, dan telur mata
+                sapi.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-primary font-bold text-lg">Rp 25.000</span>
+                <button
+                  class="bg-gray-100 p-2 rounded-full text-dark hover:bg-primary hover:text-white transition"
+                >
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div
+            class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1572656631137-7935297eff55?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                alt="Mie Ayam"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div
+                class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-orange-600 flex items-center gap-1"
+              >
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.9
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-dark mb-1">Mie Ayam Jamur</h3>
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                Mie kenyal buatan sendiri dengan topping ayam kecap dan jamur.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-primary font-bold text-lg">Rp 22.000</span>
+                <button
+                  class="bg-gray-100 p-2 rounded-full text-dark hover:bg-primary hover:text-white transition"
+                >
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div
+            class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1541167760496-1628856ab772?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                alt="Kopi"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div
+                class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-orange-600 flex items-center gap-1"
+              >
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.7
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-dark mb-1">
+                Es Kopi Gula Aren
+              </h3>
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                Kopi robusta pilihan dengan susu segar dan gula aren asli.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-primary font-bold text-lg">Rp 18.000</span>
+                <button
+                  class="bg-gray-100 p-2 rounded-full text-dark hover:bg-primary hover:text-white transition"
+                >
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div
+            class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                alt="Pasta"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+              <div
+                class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold text-orange-600 flex items-center gap-1"
+              >
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.6
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-dark mb-1">
+                Spaghetti Carbonara
+              </h3>
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                Pasta creamy dengan potongan daging asap dan taburan keju.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-primary font-bold text-lg">Rp 35.000</span>
+                <button
+                  class="bg-gray-100 p-2 rounded-full text-dark hover:bg-primary hover:text-white transition"
+                >
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="testi" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-dark mb-4">Kata Mereka</h2>
+          <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Testimoni 1 -->
+          <div class="bg-gray-50 p-8 rounded-2xl relative">
+            <i
+              data-lucide="quote"
+              class="text-orange-200 w-10 h-10 absolute top-4 right-4"
+            ></i>
+            <p class="text-gray-600 italic mb-6">
+              "Rasa nasi gorengnya beneran otentik banget! Mengingatkan saya
+              sama masakan ibu di kampung. Pengirimannya juga super cepet."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="User"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-bold text-dark">Siti Aminah</h4>
+                <div class="flex text-yellow-400 text-xs">
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimoni 2 -->
+          <div class="bg-gray-50 p-8 rounded-2xl relative">
+            <i
+              data-lucide="quote"
+              class="text-orange-200 w-10 h-10 absolute top-4 right-4"
+            ></i>
+            <p class="text-gray-600 italic mb-6">
+              "Harganya sangat terjangkau untuk kualitas rasa seperti ini. Es
+              Kopi Gula Aren-nya juara! Wajib coba."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="User"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-bold text-dark">Budi Santoso</h4>
+                <div class="flex text-yellow-400 text-xs">
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimoni 3 -->
+          <div class="bg-gray-50 p-8 rounded-2xl relative">
+            <i
+              data-lucide="quote"
+              class="text-orange-200 w-10 h-10 absolute top-4 right-4"
+            ></i>
+            <p class="text-gray-600 italic mb-6">
+              "Paling suka sama kemasannya yang rapi dan higienis. Anak-anak
+              saya suka banget sama Mie Ayam Jamurnya."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                <img
+                  src="https://randomuser.me/api/portraits/women/68.jpg"
+                  alt="User"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-bold text-dark">Ratna Dewi</h4>
+                <div class="flex text-yellow-400 text-xs">
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                  <i
+                    data-lucide="star"
+                    class="w-3 h-3 text-gray-300 fill-current"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contact" class="py-20">
+      <div class="container mx-auto px-6">
+        <div
+          class="bg-dark rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
+        >
+          <!-- Info -->
+          <div class="p-10 md:p-16 md:w-1/2 text-white">
+            <h2 class="text-3xl font-bold mb-6">Siap Menikmati Hidangan?</h2>
+            <p class="text-gray-400 mb-8">
+              Kunjungi kedai kami atau pesan online melalui WhatsApp. Kami siap
+              melayani pesanan katering untuk acara spesial Anda.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center"
+                >
+                  <i data-lucide="map-pin" class="text-primary"></i>
+                </div>
+                <span>Jl. Mawar Melati No. 123, Jakarta Selatan</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center"
+                >
+                  <i data-lucide="phone" class="text-primary"></i>
+                </div>
+                <span>+62 812-3456-7890</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center"
+                >
+                  <i data-lucide="clock" class="text-primary"></i>
+                </div>
+                <span>Senin - Minggu (10:00 - 22:00)</span>
+              </div>
+            </div>
+
+            <div class="mt-10">
+              <a
+                href="https://wa.me/"
+                target="_blank"
+                class="bg-green-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-600 transition inline-flex items-center gap-2"
+              >
+                <i data-lucide="message-circle"></i> Pesan via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="md:w-1/2 min-h-[300px] bg-gray-200 relative group">
+            <!-- Ganti iframe ini dengan embed map Google Maps lokasi asli -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2409783445!2d106.7788431!3d-6.2297465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan%2C%20South%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1679803456789!5m2!1sen!2sid"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="grayscale group-hover:grayscale-0 transition duration-500"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8">
+      <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8 mb-12">
+          <div class="col-span-1 md:col-span-1">
+            <a
+              href="#"
+              class="text-2xl font-bold text-primary flex items-center gap-2 mb-4"
+            >
+              <i data-lucide="chef-hat" class="w-6 h-6"></i>
+              Dapur<span class="text-dark">Nusantara</span>
+            </a>
+            <p class="text-gray-500 text-sm">
+              Menyajikan kebahagiaan melalui rasa yang tak terlupakan sejak
+              2010.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-dark mb-4">Tautan</h4>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li>
+                <a href="#home" class="hover:text-primary transition"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a href="#menu" class="hover:text-primary transition">Menu</a>
+              </li>
+              <li>
+                <a href="#about" class="hover:text-primary transition"
+                  >Tentang Kami</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-dark mb-4">Bantuan</h4>
+            <ul class="space-y-2 text-sm text-gray-500">
+              <li>
+                <a href="#" class="hover:text-primary transition">Cara Pesan</a>
+              </li>
+              <li><a href="#" class="hover:text-primary transition">FAQ</a></li>
+              <li>
+                <a href="#" class="hover:text-primary transition"
+                  >Kebijakan Privasi</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-dark mb-4">Sosial Media</h4>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition"
+              >
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-600 hover:text-white transition"
+              >
+                <i data-lucide="facebook" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-black hover:text-white transition"
+              >
+                <i data-lucide="twitter" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-gray-400 text-xs text-center md:text-left">
+            © 2024 Dapur Nusantara. All rights reserved.
+          </p>
+          <p class="text-gray-400 text-xs flex items-center gap-1">
+            Made with
+            <i
+              data-lucide="heart"
+              class="w-3 h-3 text-red-500 fill-current"
+            ></i>
+            for Indonesian UMKM
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts.js"></script>
+  </body>
+</html>

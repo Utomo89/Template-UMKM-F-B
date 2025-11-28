@@ -1,0 +1,14 @@
+        /* Custom Utilities */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+        .content-area {
+            padding-top: 128px; 
+        }
